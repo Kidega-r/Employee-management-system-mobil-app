@@ -1,0 +1,297 @@
+%PDF-1.4
+% EMS guide
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R] /Count 6 >>
+endobj
+5 0 obj
+<< /Length 3211 >>
+stream
+BT /F2 21 Tf 50 736 Td (Pearl Workforce EMS Mobile App: Beginner's) Tj ET
+BT /F2 21 Tf 50 709.75 Td (Guide) Tj ET
+BT /F1 10 Tf 50 678.5 Td (This guide explains how the mobile app is put together and suggests a learning path for someone who is) Tj ET
+BT /F1 10 Tf 50 664.5 Td (new to React and React Native. It describes the app as it exists today: an Expo app with separate) Tj ET
+BT /F1 10 Tf 50 650.5 Td (employee and Admin/HR experiences, three employee tabs, and a PHP API backend.) Tj ET
+BT /F2 15 Tf 50 624.5 Td (1. Start with the app entry point) Tj ET
+BT /F1 10 Tf 50 600.75 Td (The mobile app starts in index.js. Expo calls registerRootComponent\(App\), which tells React Native to) Tj ET
+BT /F1 10 Tf 50 586.75 Td (render the default export from App.js.) Tj ET
+BT /F1 10 Tf 50 568.75 Td (The main jobs of App.js are:) Tj ET
+BT /F1 10 Tf 60 550.75 Td (- Keep track of sign-in, registration, and logout state.) Tj ET
+BT /F1 10 Tf 60 532.75 Td (- Check whether a session already exists when the app opens.) Tj ET
+BT /F1 10 Tf 60 514.75 Td (- Show the authentication screens when no user is signed in.) Tj ET
+BT /F1 10 Tf 60 496.75 Td (- Choose the employee or Admin/HR workspace using the signed-in user's role.) Tj ET
+BT /F1 10 Tf 60 478.75 Td (- Supply shared user, dashboard, loading, and action data to screens.) Tj ET
+BT /F1 10 Tf 50 460.75 Td (An easy first exercise is to follow App from its return statement. It renders a navigation container,) Tj ET
+BT /F1 10 Tf 50 446.75 Td (then decides whether to show the authenticated workspace or authentication flow.) Tj ET
+BT /F2 15 Tf 50 420.75 Td (2. React concepts used in this project) Tj ET
+BT /F2 12 Tf 50 389 Td (Components) Tj ET
+BT /F1 10 Tf 50 369 Td (A component is a JavaScript function that returns UI. For example, EmployeeAccountScreen in) Tj ET
+BT /F1 10 Tf 50 355 Td (EmployeeAccountScreen.js returns the Account screen. Components can be small and reusable, such as) Tj ET
+BT /F1 10 Tf 50 341 Td (Info and SectionCard, or larger screens.) Tj ET
+BT /F2 12 Tf 50 315 Td (JSX) Tj ET
+BT /F1 10 Tf 50 295 Td (JSX is the HTML-like syntax inside JavaScript:) Tj ET
+BT /F3 9 Tf 60 277 Td (<Text style={styles.title}>Account</Text>) Tj ET
+BT /F1 10 Tf 50 258 Td (In React Native, elements such as View, Text, and Pressable replace browser elements such as div, p,) Tj ET
+BT /F1 10 Tf 50 244 Td (and button. StyleSheet.create holds the styles for those native components.) Tj ET
+BT /F2 12 Tf 50 218 Td (Props) Tj ET
+BT /F1 10 Tf 50 198 Td (Props are inputs passed from a parent component to a child. For example, App.js passes user, employee,) Tj ET
+BT /F1 10 Tf 50 184 Td (and onOpen to EmployeeAccountScreen. The account screen can display the employee's name and call) Tj ET
+BT /F1 10 Tf 50 170 Td (onOpen\('Leave'\) when the Leave row is pressed, without knowing how the parent performs navigation.) Tj ET
+BT /F2 12 Tf 50 144 Td (State) Tj ET
+BT /F1 10 Tf 50 124 Td (State is information that can change while the app runs. useState creates state, and its setter) Tj ET
+BT /F1 10 Tf 50 110 Td (requests a re-render:) Tj ET
+BT /F3 9 Tf 60 92 Td (const [loading, setLoading] = useState\(false\)) Tj ET
+BT /F1 8 Tf 502 27 Td (Page 1 of 6) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3390 >>
+stream
+BT /F1 10 Tf 50 738 Td (When an asynchronous request starts, a screen may set loading to true. When it finishes, the screen) Tj ET
+BT /F1 10 Tf 50 724 Td (updates its data or error and sets loading back to false. React renders the UI that matches the latest) Tj ET
+BT /F1 10 Tf 50 710 Td (values.) Tj ET
+BT /F2 12 Tf 50 684 Td (Effects and callbacks) Tj ET
+BT /F1 10 Tf 60 664 Td (- useEffect runs work associated with a component lifecycle, such as loading) Tj ET
+BT /F1 10 Tf 50 646 Td (the current session when the app starts or loading a screen's data.) Tj ET
+BT /F1 10 Tf 60 628 Td (- useCallback keeps a function reference stable when passing it through) Tj ET
+BT /F1 10 Tf 50 610 Td (components or using it as an effect dependency.) Tj ET
+BT /F1 10 Tf 60 592 Td (- useRef stores a value that should persist between renders without itself) Tj ET
+BT /F1 10 Tf 50 574 Td (triggering a render. It is used for things such as preventing duplicate QR scans.) Tj ET
+BT /F2 15 Tf 50 548 Td (3. Understand navigation next) Tj ET
+BT /F1 10 Tf 50 524.25 Td (Navigation is provided by React Navigation. NavigationContainer owns the navigation state. Navigators) Tj ET
+BT /F1 10 Tf 50 510.25 Td (define the screens and how users move between them.) Tj ET
+BT /F2 12 Tf 50 484.25 Td (Root navigation and roles) Tj ET
+BT /F1 10 Tf 50 464.25 Td (In App.js, the root native stack chooses between:) Tj ET
+BT /F1 10 Tf 60 446.25 Td (- Authentication when there is no signed-in user.) Tj ET
+BT /F1 10 Tf 60 428.25 Td (- Employee Workspace for employee accounts.) Tj ET
+BT /F1 10 Tf 60 410.25 Td (- Admin Tabs for Admin/HR accounts.) Tj ET
+BT /F1 10 Tf 50 392.25 Td (The role is read from the signed-in user's role_name. Employee and Admin/HR navigation are separate so) Tj ET
+BT /F1 10 Tf 50 378.25 Td (a role does not receive another role's screens.) Tj ET
+BT /F2 12 Tf 50 352.25 Td (Employee bottom tabs) Tj ET
+BT /F1 10 Tf 50 332.25 Td (The employee workspace in App.js has three bottom tabs:) Tj ET
+BT /F1 10 Tf 60 314.25 Td (1. Home renders the existing employee dashboard.) Tj ET
+BT /F1 10 Tf 60 296.25 Td (2. Check In renders the existing QR attendance screen.) Tj ET
+BT /F1 10 Tf 60 278.25 Td (3. Account renders EmployeeAccountScreen inside a nested native stack.) Tj ET
+BT /F1 10 Tf 50 260.25 Td (The nested Account stack opens Leave, Payslips, Documents, Performance, Assets, Announcements,) Tj ET
+BT /F1 10 Tf 50 246.25 Td (Holidays, and Settings without creating extra bottom tabs. openEmployeeScreen is a small routing) Tj ET
+BT /F1 10 Tf 50 232.25 Td (helper used by Home shortcuts: it sends attendance to the Check In tab and other services into the) Tj ET
+BT /F1 10 Tf 50 218.25 Td (Account stack.) Tj ET
+BT /F2 12 Tf 50 192.25 Td (Admin/HR navigation) Tj ET
+BT /F1 10 Tf 50 172.25 Td (AdminNavigation.js owns the Admin/HR experience. It has its own Home, Employees, Attendance, and More) Tj ET
+BT /F1 10 Tf 50 158.25 Td (tabs. The More tab contains another stack for tools such as Leave Management, Payroll, Reports,) Tj ET
+BT /F1 10 Tf 50 144.25 Td (Announcements, Holidays, Asset Tracking, and Settings.) Tj ET
+BT /F2 15 Tf 50 118.25 Td (4. Follow a sign-in request) Tj ET
+BT /F1 10 Tf 50 94.5 Td (The sign-in form and handleSubmit are in App.js.) Tj ET
+BT /F1 10 Tf 60 76.5 Td (1. The form stores the email and password in React state.) Tj ET
+BT /F1 8 Tf 502 27 Td (Page 2 of 6) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3694 >>
+stream
+BT /F1 10 Tf 60 738 Td (2. handleSubmit checks that required fields have been entered.) Tj ET
+BT /F1 10 Tf 60 720 Td (3. It calls either login or adminLogin from api.js, depending) Tj ET
+BT /F1 10 Tf 50 702 Td (on the selected portal.) Tj ET
+BT /F1 10 Tf 60 684 Td (4. On success, the returned user is saved with setUser.) Tj ET
+BT /F1 10 Tf 60 666 Td (5. That state change makes React render the appropriate authenticated) Tj ET
+BT /F1 10 Tf 50 648 Td (workspace.) Tj ET
+BT /F1 10 Tf 60 630 Td (6. On failure, the caught error message is shown in the sign-in form.) Tj ET
+BT /F1 10 Tf 50 612 Td (The app also calls getCurrentSession when it starts. This allows an existing server session to restore) Tj ET
+BT /F1 10 Tf 50 598 Td (the signed-in workspace instead of asking the user to sign in again.) Tj ET
+BT /F1 10 Tf 50 580 Td (Logout follows the reverse path: the user confirms the action, logout calls the API, and a successful) Tj ET
+BT /F1 10 Tf 50 566 Td (response clears the signed-in user state.) Tj ET
+BT /F2 15 Tf 50 540 Td (5. How the API layer works) Tj ET
+BT /F1 10 Tf 50 516.25 Td (api.js is the bridge between screens and the PHP backend. UI components should call a named function) Tj ET
+BT /F1 10 Tf 50 502.25 Td (such as fetchEmployeeDashboard\(\) instead of constructing API requests throughout the UI.) Tj ET
+BT /F1 10 Tf 50 484.25 Td (The shared requestApi helper:) Tj ET
+BT /F1 10 Tf 60 466.25 Td (1. Builds a URL from EXPO_PUBLIC_API_BASE_URL.) Tj ET
+BT /F1 10 Tf 60 448.25 Td (2. Adds the mobile session header and stored session cookie on native devices.) Tj ET
+BT /F1 10 Tf 60 430.25 Td (3. Sends the request and parses its JSON response.) Tj ET
+BT /F1 10 Tf 60 412.25 Td (4. Converts HTTP errors or { success: false } responses into JavaScript) Tj ET
+BT /F1 10 Tf 50 394.25 Td (errors for the screen to display.) Tj ET
+BT /F1 10 Tf 50 376.25 Td (On native devices, the session identifier is stored with Expo SecureStore. api.js handles the) Tj ET
+BT /F1 10 Tf 50 362.25 Td (mobile-specific request details; the PHP API remains responsible for authentication and authorization.) Tj ET
+BT /F1 10 Tf 50 344.25 Td (The mobile app talks to PHP endpoints. It must not connect directly to MySQL. For local development,) Tj ET
+BT /F1 10 Tf 50 330.25 Td (configure the API URL in an ignored local environment file such as .env.local, then restart Expo so) Tj ET
+BT /F1 10 Tf 50 316.25 Td (the value is included in the bundle. The correct host depends on whether the app runs on an Android) Tj ET
+BT /F1 10 Tf 50 302.25 Td (emulator, iOS simulator, or physical phone. See README.md for setup guidance. Use HTTPS outside local) Tj ET
+BT /F1 10 Tf 50 288.25 Td (development.) Tj ET
+BT /F2 15 Tf 50 262.25 Td (6. Where the employee data comes from) Tj ET
+BT /F1 10 Tf 50 238.5 Td (AuthenticatedView in App.js owns the employee dashboard data. It loads employee_dashboard.php through) Tj ET
+BT /F1 10 Tf 50 224.5 Td (fetchEmployeeDashboard and passes relevant parts of the result to the employee screens.) Tj ET
+BT /F1 10 Tf 50 206.5 Td (For example:) Tj ET
+BT /F1 10 Tf 60 188.5 Td (- dashboard.profile.employee provides employee details.) Tj ET
+BT /F1 10 Tf 60 170.5 Td (- dashboard.profile.attendance provides attendance records.) Tj ET
+BT /F1 10 Tf 60 152.5 Td (- dashboard.profile.leave_history provides leave summaries.) Tj ET
+BT /F1 10 Tf 60 134.5 Td (- dashboard.profile.payroll provides payslip data.) Tj ET
+BT /F1 10 Tf 60 116.5 Td (- dashboard.announcements and dashboard.holidays provide organization) Tj ET
+BT /F1 10 Tf 50 98.5 Td (updates.) Tj ET
+BT /F1 10 Tf 60 80.5 Td (- dashboard.assets provides assigned assets.) Tj ET
+BT /F1 8 Tf 502 27 Td (Page 3 of 6) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 3837 >>
+stream
+BT /F1 10 Tf 50 738 Td (The screen components receive these values as props. After an operation that changes server data, the) Tj ET
+BT /F1 10 Tf 50 724 Td (parent can pass a refresh callback so a screen can reload the dashboard and display updated) Tj ET
+BT /F1 10 Tf 50 710 Td (information.) Tj ET
+BT /F1 10 Tf 50 692 Td (The dashboard also compares some results between refreshes. If new announcements, holidays, documents,) Tj ET
+BT /F1 10 Tf 50 678 Td (or performance reviews appear, it can show an in-app notice. This is refresh-based; the current API) Tj ET
+BT /F1 10 Tf 50 664 Td (does not provide realtime push updates.) Tj ET
+BT /F2 15 Tf 50 638 Td (7. A closer look at employee screens) Tj ET
+BT /F2 12 Tf 50 606.25 Td (Home) Tj ET
+BT /F1 10 Tf 50 586.25 Td (The Home tab is rendered in App.js. It includes the personalized greeting, work schedule, attendance) Tj ET
+BT /F1 10 Tf 50 572.25 Td (snapshot, leave and pay summaries, announcements, holidays, performance summaries, and quick actions.) Tj ET
+BT /F1 10 Tf 50 558.25 Td (Quick actions use navigation callbacks to open existing screens rather than duplicating their) Tj ET
+BT /F1 10 Tf 50 544.25 Td (features.) Tj ET
+BT /F2 12 Tf 50 518.25 Td (Check In) Tj ET
+BT /F1 10 Tf 50 498.25 Td (EmployeeAttendanceScreen.js owns the camera permission and QR scanning interaction. It calls) Tj ET
+BT /F1 10 Tf 50 484.25 Td (scanAttendanceQr from api.js, which posts the scanned token to attendance_scan.php.) Tj ET
+BT /F1 10 Tf 50 466.25 Td (The server validates the QR and decides whether that scan records check-in or check-out. The app) Tj ET
+BT /F1 10 Tf 50 452.25 Td (displays success or error feedback, then asks the parent to refresh attendance data. The screen also) Tj ET
+BT /F1 10 Tf 50 438.25 Td (shows today's status, work schedule, and recent attendance history.) Tj ET
+BT /F2 12 Tf 50 412.25 Td (Account) Tj ET
+BT /F1 10 Tf 50 392.25 Td (EmployeeAccountScreen.js is the service hub. It shows a basic profile summary and groups the existing) Tj ET
+BT /F1 10 Tf 50 378.25 Td (screens as Requests, My Records, and Updates. It also links to profile details, password change,) Tj ET
+BT /F1 10 Tf 50 364.25 Td (preferences, and sign-out.) Tj ET
+BT /F1 10 Tf 50 346.25 Td (Employee profile editing is not currently offered in this app: the existing profile API restricts) Tj ET
+BT /F1 10 Tf 50 332.25 Td (profile changes to Admin/HR. The Account screen therefore shows employee information without adding an) Tj ET
+BT /F1 10 Tf 50 318.25 Td (unauthorized edit operation.) Tj ET
+BT /F2 12 Tf 50 292.25 Td (Settings) Tj ET
+BT /F1 10 Tf 50 272.25 Td (EmployeeSettingsScreen.js contains profile details, security/password change, notification) Tj ET
+BT /F1 10 Tf 50 258.25 Td (preferences, appearance, regional preferences, and activity history. Password changes use the server) Tj ET
+BT /F1 10 Tf 50 244.25 Td (API. Display preferences are stored on the current device; they do not enable email, SMS, or scheduled) Tj ET
+BT /F1 10 Tf 50 230.25 Td (reminders.) Tj ET
+BT /F1 10 Tf 50 212.25 Td (initialSection lets the Account screen open Settings directly at the appropriate section, such as) Tj ET
+BT /F1 10 Tf 50 198.25 Td (Security for Change password.) Tj ET
+BT /F2 12 Tf 50 172.25 Td (Other employee service screens) Tj ET
+BT /F1 10 Tf 50 152.25 Td (These are separate components so each service can have its own UI and state:) Tj ET
+BT /F3 8.5 Tf 50 134.25 Td (Screen | File | Main purpose) Tj ET
+BT /F3 8.5 Tf 50 116.25 Td (Leave | EmployeeLeaveScreen.js | View leave requests and submit a request) Tj ET
+BT /F3 8.5 Tf 50 98.25 Td (Payslips | EmployeePayslipsScreen.js | View payroll history and payslip details) Tj ET
+BT /F3 8.5 Tf 50 80.25 Td (Documents | EmployeeDocumentsScreen.js | View and open employee documents) Tj ET
+BT /F1 8 Tf 502 27 Td (Page 4 of 6) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 3503 >>
+stream
+BT /F3 8.5 Tf 50 738 Td (Performance | EmployeePerformanceScreen.js | Review feedback and goals) Tj ET
+BT /F3 8.5 Tf 50 720 Td (My Assets | EmployeeAssetsScreen.js | View assigned company assets) Tj ET
+BT /F3 8.5 Tf 50 702 Td (Announcements | EmployeeAnnouncementsScreen.js | Read organization announcements) Tj ET
+BT /F3 8.5 Tf 50 684 Td (Public Holidays | EmployeeHolidaysScreen.js | View upcoming holidays) Tj ET
+BT /F1 10 Tf 50 666 Td (EmployeeProfilePhoto.js is a reusable visual component for employee photos and initials. It is shared) Tj ET
+BT /F1 10 Tf 50 652 Td (by the dashboard, Account, and settings views.) Tj ET
+BT /F2 15 Tf 50 626 Td (8. Loading, empty, error, and success states) Tj ET
+BT /F1 10 Tf 50 602.25 Td (When making or changing a screen, check all of these conditions:) Tj ET
+BT /F1 10 Tf 60 584.25 Td (- Loading: show progress while a request or camera operation is in progress.) Tj ET
+BT /F1 10 Tf 60 566.25 Td (- Empty: explain when there are no records yet; do not make an empty list) Tj ET
+BT /F1 10 Tf 50 548.25 Td (look like a failed request.) Tj ET
+BT /F1 10 Tf 60 530.25 Td (- Error: display a useful message and, where possible, a retry action.) Tj ET
+BT /F1 10 Tf 60 512.25 Td (- Success: confirm completed actions such as a QR scan, leave submission,) Tj ET
+BT /F1 10 Tf 50 494.25 Td (or password change.) Tj ET
+BT /F1 10 Tf 50 476.25 Td (Most screen actions use try/catch/finally: show an error in catch, and clear busy/loading state in) Tj ET
+BT /F1 10 Tf 50 462.25 Td (finally. Do not hide API errors with a fake success state.) Tj ET
+BT /F2 15 Tf 50 436.25 Td (9. Styling and responsive layout) Tj ET
+BT /F1 10 Tf 50 412.5 Td (React Native styles are JavaScript objects, not CSS files. Screens commonly define a colors object and) Tj ET
+BT /F1 10 Tf 50 398.5 Td (a StyleSheet.create result in the same file. Reusable design choices include navy headings, blue) Tj ET
+BT /F1 10 Tf 50 384.5 Td (actions, white cards, light backgrounds, borders, rounded corners, and icon components from) Tj ET
+BT /F1 10 Tf 50 370.5 Td (lucide-react-native.) Tj ET
+BT /F1 10 Tf 50 352.5 Td (Layouts use flexible values such as flex: 1, flexWrap, and minWidth: 0 so content can fit different) Tj ET
+BT /F1 10 Tf 50 338.5 Td (Android screen widths. SafeAreaView and scrollable content help keep controls accessible on devices) Tj ET
+BT /F1 10 Tf 50 324.5 Td (with system insets and smaller screens.) Tj ET
+BT /F2 15 Tf 50 298.5 Td (10. Run and validate the app) Tj ET
+BT /F1 10 Tf 50 274.75 Td (From the mobile directory:) Tj ET
+BT /F3 9 Tf 60 256.75 Td (npm install) Tj ET
+BT /F3 9 Tf 60 244.75 Td (npm run start) Tj ET
+BT /F1 10 Tf 50 225.75 Td (Useful related commands:) Tj ET
+BT /F3 9 Tf 60 207.75 Td (npm run android) Tj ET
+BT /F3 9 Tf 60 195.75 Td (npm run lint) Tj ET
+BT /F1 10 Tf 50 176.75 Td (Set the API URL before launching and restart Expo after changing environment configuration. Make sure) Tj ET
+BT /F1 10 Tf 50 162.75 Td (a physical phone and the development computer can reach each other over the network.) Tj ET
+BT /F1 10 Tf 50 144.75 Td (For a UI change, a useful validation sequence is:) Tj ET
+BT /F1 10 Tf 60 126.75 Td (1. Run npm run lint.) Tj ET
+BT /F1 10 Tf 60 108.75 Td (2. Run the app on the target device or emulator.) Tj ET
+BT /F1 10 Tf 60 90.75 Td (3. Test the affected tab and its return/back behavior.) Tj ET
+BT /F1 10 Tf 60 72.75 Td (4. Test loading, empty, error, and success states where applicable.) Tj ET
+BT /F1 8 Tf 502 27 Td (Page 5 of 6) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 1569 >>
+stream
+BT /F1 10 Tf 60 738 Td (5. Confirm the related API-backed action still works for the correct role.) Tj ET
+BT /F2 15 Tf 50 712 Td (11. Suggested learning path through the source) Tj ET
+BT /F1 10 Tf 50 688.25 Td (Read these in order:) Tj ET
+BT /F1 10 Tf 60 670.25 Td (1. index.js - how Expo starts the app.) Tj ET
+BT /F1 10 Tf 60 652.25 Td (2. App.js - authentication, role selection, dashboard data, and) Tj ET
+BT /F1 10 Tf 50 634.25 Td (employee navigation.) Tj ET
+BT /F1 10 Tf 60 616.25 Td (3. EmployeeAccountScreen.js - a smaller) Tj ET
+BT /F1 10 Tf 50 598.25 Td (screen showing props, reusable components, and navigation callbacks.) Tj ET
+BT /F1 10 Tf 60 580.25 Td (4. EmployeeAttendanceScreen.js - screen) Tj ET
+BT /F1 10 Tf 50 562.25 Td (state, camera permissions, async actions, and API error handling.) Tj ET
+BT /F1 10 Tf 60 544.25 Td (5. api.js - request handling, sessions, and endpoint functions.) Tj ET
+BT /F1 10 Tf 60 526.25 Td (6. A service screen such as EmployeeLeaveScreen.js) Tj ET
+BT /F1 10 Tf 50 508.25 Td (or EmployeeSettingsScreen.js - forms, validation, and local screen state.) Tj ET
+BT /F1 10 Tf 60 490.25 Td (7. AdminNavigation.js - the separate Admin/HR) Tj ET
+BT /F1 10 Tf 50 472.25 Td (navigation and management tools.) Tj ET
+BT /F1 10 Tf 50 454.25 Td (The React Native documentation is useful for View, Text, Pressable, StyleSheet, and hooks. The project) Tj ET
+BT /F1 10 Tf 50 440.25 Td (uses Expo SDK 57; use documentation for the matching SDK version when working with Expo-specific APIs.) Tj ET
+BT /F1 8 Tf 502 27 Td (Page 6 of 6) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 4 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Type /Catalog /Pages 4 0 R >>
+endobj
+xref
+0 18
+0000000000 65535 f 
+0000000021 00000 n 
+0000000118 00000 n 
+0000000220 00000 n 
+0000000315 00000 n 
+0000000406 00000 n 
+0000003669 00000 n 
+0000003815 00000 n 
+0000007257 00000 n 
+0000007403 00000 n 
+0000011149 00000 n 
+0000011296 00000 n 
+0000015186 00000 n 
+0000015334 00000 n 
+0000018890 00000 n 
+0000019038 00000 n 
+0000020660 00000 n 
+0000020808 00000 n 
+trailer
+<< /Size 18 /Root 17 0 R >>
+startxref
+20858
+%%EOF
